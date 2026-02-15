@@ -1,0 +1,375 @@
+<!DOCTYPE HTML>
+
+<html lang="ko">
+
+<머리>
+
+<meta charset=>UTF-8">
+
+<meta 이름="viewport" 콘텐츠="width=장치 너비, 초기 스케일=1.0">
+
+<title>화이트데이 이벤트</title>
+
+​
+
+<스타일.>
+
+* { 박스-sizing: 테두리-박스; }
+
+HTML { -웹킷-텍스트 크기 조정: 100%; }
+
+버튼 { -웹킷 appear: 없음; 외관: 없음; 글꼴: 상속; }
+
+​
+
+몸 {
+
+ 여백: 0;
+
+ 최소 높이: 100vh;
+
+ 디스플레이: 플렉스;
+
+ 정당화 내용: 중심;
+
+ 정렬 items: 중심;
+
+​
+
+ /* ⭐ 배경 이미지 수정하려면 01.jpg 파일 교체 */
+
+ 배경 이미지:
+
+ linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)),
+
+ url ("01.jpg";
+
+​
+
+ 배경 크기: 커버;
+
+ 배경 위치: 중심;
+
+ 배경 repeat: repeat 없음;
+
+​
+
+ 폰트 패밀리: system-ui, -apple-system, "Apple SD Gothic Neo", "Noto Sans KR", sans-serif;
+
+ 오버플로: 숨겨진;
+
+ 전환: 배경 이미지가 0.5만큼 쉽습니다;
+
+ 패딩: 24 px;
+
+}
+
+​
+
+.카드 {
+
+ 배경: rgba(255,255,255,0.95);
+
+ 패딩: 32 px;
+
+ 국경 radius: 20 px;
+
+ 텍스트 align: 중심;
+
+ box-shadow: 0 15px 40px rgba(0,0,0,0.25);
+
+ 최대 너비: 420 px;
+
+ 너비: 100%;
+
+}
+
+​
+
+/* ⭐ あなたはバカですか? */
+
+h1 {
+
+ 글꼴 크기: 20 px;
+
+ 마진 바닥: 24 px;
+
+ 선 높이: 1.6;
+
+}
+
+​
+
+.btn-container {
+
+ 위치: 상대적;
+
+ 너비: 280 px;
+
+ 높이: 56 px;
+
+ 여백: 0 auto;
+
+}
+
+​
+
+.btn {
+
+ 위치: 절대;
+
+ 상단: 0;
+
+​
+
+ 너비: 120 px;
+
+ 높이: 48 px;
+
+​
+
+ 국경 radius: 30 px;
+
+ 경계: 없음;
+
+ 글꼴 크기: 16 px;
+
+ 커서: 포인터;
+
+ 전환: 0.15초 쉽게 변환;
+
+ 사용자 선택: 없음;
+
+}
+
+​
+
+.btn:active {transform: scale(0.98); }
+
+​
+
+.はい {
+
+ 왼쪽: 0;
+
+ 배경: #ff4d6d; /* ⭐ 네, 색상 변경 가능 */
+
+ 색상: 흰색;
+
+ z-지수: 2;
+
+}
+
+​
+
+.いいえ {
+
+ 왼쪽: 160 px;
+
+ background: #d6d6d6; /* ⭐ No 색상 변경 가능 */
+
+ 색상: #111;
+
+ z-지수: 1;
+
+}
+
+​
+
+/* ⭐ Yes 눌렀을 때 나오는 문구 수정 */
+
+.result {
+
+ 마진 탑: 18 px;
+
+ 글꼴 크기: 20 px;
+
+ 글꼴 무게: 굵게;
+
+ color: #ff4d6d;
+
+ 표시: 없음;
+
+}
+
+​
+
+.하트 {
+
+ 위치: 고정;
+
+ 포인터-events: 없음;
+
+ 애니메이션: 2.8초 선형 전방 부양;
+
+}
+
+​
+
+@keyframes 플로팅 {
+
+ 0% {변환: Y(0) 번역; 불투명도: 1; }
+
+ 100% {변환: 번역 Y(-300px); 불투명도: 0; }
+
+}
+
+</스타일.>
+
+</머리>
+
+​
+
+<몸>
+
+​
+
+<div class="card">
+
+  <h1>
+
+ ⭐ あなたは<br>
+
+ ばかですか？
+
+  </h1>
+
+​
+
+ <div class="btn-container" id="btnArea">
+
+ <버튼 클래스="btn yes" id="yesBtn" type="버튼"네</버튼>
+
+ <버튼 클래스="btn no" ID="noBtn" 타입="버튼"아니요 </버튼>
+
+  </디브>
+
+​
+
+ <div class="result" ID="result">
+
+ ❤️ あー、私のことめっちゃくちゃ好きなのばかですね ❤️
+
+  </디브>
+
+</디브>
+
+​
+
+<대본>
+
+const yesBtn = document.getElementById("yesBtn");
+
+const noBtn = document.getElementById("noBtn");
+
+const btnArea = document.getElementById("btnArea");
+
+const 결과 = document.getElementById("결과");
+
+​
+
+yesBtn.addEventListener("클릭", () => {
+
+ /* ⭐ Yes 눌렀을 때 바뀌는 배경 (02.jpg 파일 교체 가능) */
+
+ document.body.style.backgroundImage =
+
+ 'linear-gradient(rgba(0,0,0,0.35), rgba(0,0,0,0.35)), url("02.jpg")';
+
+​
+
+ 결과.style.display = "차단";
+
+ 생성하트();
+
+});
+
+​
+
+기능. 크리에이츠하트() {
+
+ (i = 0, i < 20, i++) {에 대해
+
+ const heart = document.createElement("div");
+
+ heart.class이름 = "heart";
+
+ heart.textContent = "❤️";
+
+ heart.style.left = Math.random() * 창.내부 너비 + "px";
+
+ heart.style.top = window.inner Height + "px";
+
+ document.body.appendChild(하트);
+
+ setTimeout((() => heart.remove (), 2800);
+
+ }
+
+}
+
+​
+
+기능. 무브노() {
+
+ const w = 120;
+
+ const h = 48;
+
+​
+
+ const maxX = btnArea.클라이언트 폭 - w;
+
+ const maxY = btnArea.클라이언트높이 - h;
+
+​
+
+ const x = Math.random() * maxX;
+
+ const y = Math.random() * maxY;
+
+​
+
+ noBtn.style.left = x + "px";
+
+ noBtn.style.top = y + "px";
+
+}
+
+​
+
+noBtn.addEventListener("mouseenter", moveNo);
+
+noBtn.addEventListener("포인트다운", (e) => {
+
+ e.preventDefault();
+
+ 무브노();
+
+}, {passive: false };
+
+noBtn.addEventListener("클릭", (e) => {
+
+ e.preventDefault();
+
+ 무브노();
+
+});
+
+​
+
+window.addEventListener("load", () => {
+
+ noBtn.style.left = "160 px";
+
+ noBtn.style.top = "0px";
+
+});
+
+</대본>
+
+​
+
+</몸>
+
+</HTML>
